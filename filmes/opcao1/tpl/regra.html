@@ -12,7 +12,35 @@
     #r-sim { }
     #r-ok { position: absolute; left: 980px; top: 640px; width: 540px; background: #182533; border-radius: 32px 32px 32px 8px; padding: 28px 36px; font-size: 36px; }
     #r-ok b { color: #4ade80; }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
   <div id="root" data-composition-id="regra" data-width="1920" data-height="1080">
     <p id="r-tit">Algo perigoso? <em>Ele pergunta antes.</em></p>
     <p id="r-sub">Apagar, pagar ou enviar algo pra fora só com o seu "sim".</p>
