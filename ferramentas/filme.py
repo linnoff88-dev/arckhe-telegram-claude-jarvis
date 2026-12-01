@@ -42,7 +42,7 @@ html = f'''<!doctype html>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #0c0c10; }}
+      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #0a0a14; }}
       #root {{ position: relative; width: 1920px; height: 1080px; overflow: hidden; }}
     </style>
   </head>

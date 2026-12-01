@@ -1,6 +1,6 @@
 # Tu Jarvis en Telegram
 
-[![Tu Jarvis en Telegram](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![Tu Jarvis en Telegram](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,14 +10,14 @@ Aquí encontrarás dos maneras de conversar por Telegram con una IA que trabaja 
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/es/**
 
 ## Cómo empezar (sin instalar nada manualmente)
 
 Abre Claude Code o Codex en la computadora donde trabajará la IA y pega:
 
 ```text
-Lee el proyecto "Seu Jarvis no Telegram" en https://github.com/linnoff88-dev/telegram-claude-jarvis (el README lo explica todo, incluida la instalación).
+Lee el proyecto "Seu Jarvis no Telegram" en https://github.com/linnoff88-dev/arckhe-telegram-claude-jarvis (el README lo explica todo, incluida la instalación).
 Quiero conversar por Telegram con una IA que trabaja en esta computadora.
 Respóndeme en español sencillo:
 1. ¿Cuál de las dos opciones tiene sentido para mí ahora: el control remoto de Claude Code o el Jarvis del Intelecto? ¿Por qué?
@@ -61,7 +61,7 @@ No instales ni cambies nada todavía. Muéstrame el plan y espera a que diga que
 ### Ejecutar las demostraciones
 
 ```bash
-git clone https://github.com/linnoff88-dev/telegram-claude-jarvis && cd telegram-claude-jarvis
+git clone https://github.com/linnoff88-dev/arckhe-telegram-claude-jarvis && cd telegram-claude-jarvis
 
 # Opción 1 — Claude Code real (suscripción)
 (cd ponte-opcao1 && ./preparar-sandbox.sh && python3 server.py 8794)

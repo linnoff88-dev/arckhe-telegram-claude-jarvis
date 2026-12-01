@@ -1,15 +1,15 @@
 <template>
   <style>
     @font-face { font-family: "Sora"; src: url("assets/fonts/Sora.ttf"); font-weight: 100 800; }
-    #root { position: absolute; inset: 0; overflow: hidden; background: #0c0c10; font-family: Inter, sans-serif; color: #e9e9ee; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0a14; font-family: Inter, sans-serif; color: #e8e6e0; }
     #z-tit { position: absolute; left: 110px; top: 100px; width: 1400px; font-family: "Sora"; font-size: 80px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
     #z-tit span { display: inline-block; }
-    #z-tit em { font-style: normal; color: #facc15; }
-    .z-p { position: absolute; width: 300px; height: 120px; border-radius: 22px; background: #16161e; border: 3px solid #4a4220; display: flex; align-items: center; justify-content: center; font-family: "Sora"; font-weight: 700; font-size: 32px; }
-    #z-cer { position: absolute; left: 610px; top: 470px; width: 340px; height: 170px; border-radius: 28px; background: #221d0a; border: 4px solid #facc15; text-align: center; padding-top: 22px; }
+    #z-tit em { font-style: normal; color: #6c67bd; }
+    .z-p { position: absolute; width: 300px; height: 120px; border-radius: 22px; background: #1a1a2e; border: 3px solid #4a4220; display: flex; align-items: center; justify-content: center; font-family: "Sora"; font-weight: 700; font-size: 32px; }
+    #z-cer { position: absolute; left: 610px; top: 470px; width: 340px; height: 170px; border-radius: 28px; background: #221d0a; border: 4px solid #6c67bd; text-align: center; padding-top: 22px; }
     #z-cer b { font-family: "Sora"; font-size: 38px; display: block; }
     #z-cer .slot { position: relative; height: 54px; margin-top: 10px; overflow: hidden; }
-    #z-cer .slot i { position: absolute; left: 0; right: 0; font-style: normal; font-weight: 800; font-size: 38px; color: #facc15; opacity: 0; }
+    #z-cer .slot i { position: absolute; left: 0; right: 0; font-style: normal; font-weight: 800; font-size: 38px; color: #6c67bd; opacity: 0; }
   
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
@@ -64,7 +64,7 @@
       if (k < 6) tl.to(id, { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, t + 0.3);
     }
     tl.fromTo("#z-reg", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 1.54);
-    tl.to(".z-p", { borderColor: "#facc15", duration: 0.25 }, 1.54);
+    tl.to(".z-p", { borderColor: "#6c67bd", duration: 0.25 }, 1.54);
     window.__timelines["troca"] = tl;
   </script>
 </template>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Telegram como controle remoto</title>
@@ -8,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c0c10;--bg2:#14141b;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;
-  --amb:#FACC15;--ink:#1a1206;--sky:#38bdf8;--ok:#4ade80;--warn:#f2b45c;
+  --bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;
+  --amb:#6C67BD;--ink:#0a0a14;--sky:#697B93;--ok:#4ade80;--warn:#aa85b1;
   --tg:#17212b;--tgme:#2b5278;--tgbot:#182533;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +50,7 @@ h1 mark{background:none;color:var(--amb)}
 .tginput{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1f2c3a}
 .tginput div{flex:1;min-height:34px;border-radius:17px;background:#17212b;padding:8px 14px;font-size:14px;color:#cfd8e3;white-space:nowrap;overflow:hidden}
 .tginput div:empty::before{content:"Mensagem";color:#5d7286}
-.tginput i{width:34px;height:34px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;color:#0c0c10;font-weight:800}
+.tginput i{width:34px;height:34px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;color:#0a0a14;font-weight:800}
 
 /* --- diagrama --- */
 .flow{position:relative;height:560px}
@@ -57,9 +58,9 @@ h1 mark{background:none;color:var(--amb)}
 .node h3{font-family:Sora;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
 .node p{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.4}
 .node .tag{font-family:"JetBrains Mono";font-size:11px;color:var(--amb);display:block;margin-top:7px;min-height:14px}
-.node.on{border-color:var(--amb);box-shadow:0 0 0 4px #facc1522,0 18px 40px -20px #facc1566;transform:translateY(-3px)}
+.node.on{border-color:var(--amb);box-shadow:0 0 0 4px #6c67bd22,0 18px 40px -20px #6c67bd66;transform:translateY(-3px)}
 .node.ok{border-color:var(--ok)}
-.node.warn{border-color:var(--warn);box-shadow:0 0 0 4px #f2b45c22}
+.node.warn{border-color:var(--warn);box-shadow:0 0 0 4px #aa85b122}
 .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:#22222c}
 #nTg{left:0;top:40px}
 #nBot{left:290px;top:40px}
@@ -70,8 +71,8 @@ h1 mark{background:none;color:var(--amb)}
 .box-vps span{position:absolute;top:-11px;left:18px;background:var(--bg);padding:0 8px;font-family:Sora;font-size:12px;color:var(--mut);letter-spacing:.08em}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 svg.wires path{fill:none;stroke:#2f2f3a;stroke-width:2;stroke-dasharray:5 6}
-.pkt{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--amb);box-shadow:0 0 18px 4px #facc1588;opacity:0;will-change:transform}
-.pkt.back{background:var(--sky);box-shadow:0 0 18px 4px #38bdf888}
+.pkt{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--amb);box-shadow:0 0 18px 4px #6c67bd88;opacity:0;will-change:transform}
+.pkt.back{background:var(--sky);box-shadow:0 0 18px 4px #697B9388}
 .legend{position:absolute;right:0;top:40px;width:250px;font-size:13px;color:var(--mut);line-height:1.55}
 .legend b{color:var(--txt);font-family:Sora}
 .legend ol{padding-left:18px;margin-top:8px}

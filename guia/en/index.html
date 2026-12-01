@@ -1,41 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CONCEPT · Your Jarvis on Telegram — let your server work from your phone</title>
 <meta name="description" content="Send a request on Telegram, and AI works on your server, asking before doing anything risky. Two ways to use it: Claude Code remote control and Intelecto’s Jarvis, with memory, rules, and safeguards. Free on ARCKHÉ AI, right on the internet.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
-    --fill:#FACC15; --tint:rgba(250,204,21,.12); --ok:#7CE0C6; --bad:#F0918A;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
+    --fill:#6C67BD; --tint:rgba(250,204,21,.12); --ok:#6C67BD; --bad:#F0918A;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
-    --fill:#FACC15; --tint:#FEF9C3; --ok:#0E6B55; --bad:#A83426;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
+    --fill:#6C67BD; --tint:#6C67BD; --ok:#0E6B55; --bad:#A83426;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
   body.light pre{background:#0e0e14;color:#d6d6e0}
   body.light pre .c{color:#8a8a98}
-  body.light pre .k{color:#f0c070}
+  body.light pre .k{color:#aa85b1}
   body.light nav{background:rgba(246,247,249,.85)}
-  body.light .amb{color:var(--txt);background:linear-gradient(transparent 55%,#FACC15 55%)}
+  body.light .amb{color:var(--txt);background:linear-gradient(transparent 55%,#6C67BD 55%)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
   a{color:var(--amb);text-decoration:none}
-  body.light main a:not(.btn),body.light footer a{color:#854d0e;text-decoration:underline;text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light main a:not(.btn),body.light footer a{color:#6C67BD;text-decoration:underline;text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   code,pre{font-family:"JetBrains Mono",monospace}
   p code,li code,td code{font-size:.9em;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.05em .35em}
   .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
@@ -57,7 +58,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:var(--tint)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--fill);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--fill);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   nav .links a.sec{white-space:nowrap}
   @media(max-width:1360px){nav .links a.opt{display:none}}
@@ -85,7 +86,7 @@
   .tab-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}
   .tab-fmt{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
   .tab-fmt th,.tab-fmt td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-  .tab-fmt thead th{border-top:0;color:var(--amb, #FACC15);font-size:13px;letter-spacing:.02em}
+  .tab-fmt thead th{border-top:0;color:var(--amb, #6C67BD);font-size:13px;letter-spacing:.02em}
   .tab-fmt td:first-child{font-weight:700;white-space:nowrap}
   .tab-nota{font-size:14px;margin:10px 0 0}
   .bloco-vid{margin-top:26px} .bloco-vid h3.tit{margin:0 0 12px}
@@ -100,7 +101,7 @@
   pre .c{color:#7d7d8a} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:28px}
   .step>div{min-width:0}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--fill);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--fill);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .5em}
   .quem{display:inline-block;font-family:Sora;font-size:.75rem;letter-spacing:.06em;color:var(--txt);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:.1em .7em;margin-left:.5em;vertical-align:middle;font-weight:600}
@@ -134,10 +135,10 @@
   .card ul{margin:8px 0 0;padding-left:20px}.card li{margin:5px 0}
   /* proof */
   .prova{background:var(--card);border:1px solid var(--amb);border-radius:16px;padding:26px 26px 22px;margin-top:6px}
-  body.light .prova{border-color:#EAB308}
+  body.light .prova{border-color:#6C67BD}
   .tl{list-style:none;margin:0;padding:0;counter-reset:t}
   .tl li{position:relative;padding:0 0 18px 48px;counter-increment:t}
-  .tl li::before{content:counter(t);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--fill);color:#1a1206;font:800 .95rem/32px Sora,sans-serif;text-align:center}
+  .tl li::before{content:counter(t);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--fill);color:#0a0a14;font:800 .95rem/32px Sora,sans-serif;text-align:center}
   .tl li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
   .tl li:last-child::after{display:none}
   .tl b{font-family:Sora}
@@ -190,7 +191,7 @@
     <a class="sec" href="#prova">Proof</a>
     <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Switch theme" title="Switch theme">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/telegram-claude-jarvis" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-telegram-claude-jarvis" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -207,14 +208,14 @@
         <a class="btn ghost" href="#comecar">How to start</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-en.jpg" alt="Your Jarvis on Telegram: from Claude Code remote control to an assistant with 8 parts"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Your Jarvis on Telegram: from Claude Code remote control to an assistant with 8 parts"></figure>
   </div>
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">In short</span>
   <p>Here are two ways to chat with AI on Telegram while it works on your computer (which can be a server: a computer that stays on all the time, at home or rented). The first is <strong>Claude Code remote control</strong> (Claude Code is Anthropic’s assistant that works on your computer, through your Claude subscription): a bot checks that it’s you and passes your request to Claude Code, which replies or carries it out. The second is <strong>Intelecto’s Jarvis</strong>: an assistant with an identity, memory, rules, and safeguards. It uses AI as its brain, and you can change that brain. It’s for anyone who wants to send tasks from their phone without opening their computer. The project includes real demonstrations, animated diagrams, and videos.</p>
-  <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="Your Jarvis on Telegram: remote control, asks before deleting, remembers you, safeguards and a sandbox, real demonstration, how to start" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:22px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Your Jarvis on Telegram: remote control, asks before deleting, remembers you, safeguards and a sandbox, real demonstration, how to start" loading="lazy" style="width:100%;display:block"></figure>
 </div></section>
 
 <section id="explicado"><div class="wrap">
@@ -322,7 +323,7 @@
   </div>
   <div class="card" style="margin-top:16px"><h3>🧰 What you need</h3><ul><li>A computer that stays on all the time (your own or a rented server).</li><li>A Claude subscription (for Claude Code) or a ChatGPT subscription (for Codex).</li><li>A Telegram account on your phone. AI can show you how to find your Telegram user ID.</li><li>For Jarvis: AI installs Intelecto and Docker with you.</li></ul></div>
   <div class="pedido" style="margin-top:20px;position:relative">
-<pre id="pedidoTxt" style="white-space:pre-wrap">Read the project “Your Jarvis on Telegram” at https://github.com/linnoff88-dev/telegram-claude-jarvis (the README explains everything, including setup).
+<pre id="pedidoTxt" style="white-space:pre-wrap">Read the project “Your Jarvis on Telegram” at https://github.com/linnoff88-dev/arckhe-telegram-claude-jarvis (the README explains everything, including setup).
 I want to chat on Telegram with AI that works on this computer.
 Reply in plain English:
 1. Which of the two options makes sense for me right now: Claude Code remote control or Intelecto’s Jarvis? Why?
@@ -379,7 +380,7 @@ Don’t install or change anything yet. Show me the plan and wait for me to say 
   <div class="wrap">
     <div class="pill">Telegram</div><div class="pill">Claude Code</div><div class="pill">Intelecto v2</div><div class="pill">Free</div>
     <p style="margin-top:18px">Your Jarvis on Telegram · free on ARCKHÉ AI, right on the internet ·
-      <a href="https://github.com/linnoff88-dev/telegram-claude-jarvis">linnoff88-dev/telegram-claude-jarvis</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-telegram-claude-jarvis">linnoff88-dev/telegram-claude-jarvis</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

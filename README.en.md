@@ -1,6 +1,6 @@
 # Your Jarvis on Telegram
 
-[![Your Jarvis on Telegram](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![Your Jarvis on Telegram](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,14 +10,14 @@ Here you’ll find two ways to talk through Telegram with an AI that runs on you
 
 ## 📖 User guide
 
-Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/en/**
 
 ## Getting started (no manual installation)
 
 Open Claude Code or Codex on the computer where the AI will work, then paste:
 
 ```text
-Read the project "Your Jarvis on Telegram" at https://github.com/linnoff88-dev/telegram-claude-jarvis (the README explains everything, including installation).
+Read the project "Your Jarvis on Telegram" at https://github.com/linnoff88-dev/arckhe-telegram-claude-jarvis (the README explains everything, including installation).
 I want to talk through Telegram with an AI that works on this computer.
 Answer me in simple English:
 1. Which option makes sense for me right now: Claude Code remote control or Jarvis do Intelecto? Why?
@@ -61,7 +61,7 @@ Don’t install or change anything yet. Show me the plan and wait for me to say 
 ### Run the demos
 
 ```bash
-git clone https://github.com/linnoff88-dev/telegram-claude-jarvis && cd telegram-claude-jarvis
+git clone https://github.com/linnoff88-dev/arckhe-telegram-claude-jarvis && cd telegram-claude-jarvis
 
 # Option 1 — real Claude Code (subscription)
 (cd ponte-opcao1 && ./preparar-sandbox.sh && python3 server.py 8794)
