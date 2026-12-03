@@ -100,4 +100,4 @@ Conectar con Telegram de verdad:
 
 ## Licencia
 
-MIT. Gratis en [ARCKHÉ AI](https://ARCKHÉ AI), directamente en internet.
+MIT. Gratis en [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/), directamente en internet.

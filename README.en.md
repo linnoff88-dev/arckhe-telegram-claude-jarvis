@@ -100,4 +100,4 @@ Connect to the real Telegram:
 
 ## License
 
-MIT. Free on [ARCKHÉ AI](https://ARCKHÉ AI), directly on the internet.
+MIT. Free on [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/), directly on the internet.
