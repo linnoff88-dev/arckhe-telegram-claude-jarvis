@@ -44,7 +44,7 @@ Não instale nem mude nada ainda. Mostre o plano e espere eu dizer sim.
 
 - Python 3.10+ e Node 18+ (Playwright, só para gravar as demonstrações).
 - **Opção 1:** Claude Code instalado e logado pela assinatura (`claude -p` funcionando).
-- **Opção 2:** o [Intelecto v2](https://github.com/linnoff88-dev/intelecto-v2) baixado (`git clone https://github.com/linnoff88-dev/intelecto-v2 ~/projetos/intelecto-v2`; outro lugar → variável `INTELECTO_V2`) e Docker com a imagem `python:3.12-slim` (`docker pull python:3.12-slim`), que é a "caixa".
+- **Opção 2:** o [Intelecto v2](https://github.com/linnoff88-dev/arckhe-intelecto-v2) baixado (`git clone https://github.com/linnoff88-dev/arckhe-intelecto-v2 ~/projetos/intelecto-v2`; outro lugar → variável `INTELECTO_V2`) e Docker com a imagem `python:3.12-slim` (`docker pull python:3.12-slim`), que é a "caixa".
 
 ### Arquivos
 

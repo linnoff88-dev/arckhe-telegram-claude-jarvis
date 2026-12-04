@@ -1,6 +1,6 @@
 # Your Jarvis on Telegram
 
-[![Your Jarvis on Telegram](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/en/)
+[![Your Jarvis on Telegram](https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/)](https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -44,7 +44,7 @@ Don’t install or change anything yet. Show me the plan and wait for me to say 
 
 - Python 3.10+ and Node 18+ (Playwright, only for recording the demos).
 - **Option 1:** Claude Code installed and signed in through your subscription (`claude -p` working).
-- **Option 2:** [Intelecto v2](https://github.com/linnoff88-dev/intelecto-v2) downloaded (`git clone https://github.com/linnoff88-dev/intelecto-v2 ~/projetos/intelecto-v2`; elsewhere → `INTELECTO_V2` variable) and Docker with the `python:3.12-slim` image (`docker pull python:3.12-slim`), which is the “sandbox.”
+- **Option 2:** [Intelecto v2](https://github.com/linnoff88-dev/arckhe-intelecto-v2) downloaded (`git clone https://github.com/linnoff88-dev/arckhe-intelecto-v2 ~/projetos/intelecto-v2`; elsewhere → `INTELECTO_V2` variable) and Docker with the `python:3.12-slim` image (`docker pull python:3.12-slim`), which is the “sandbox.”
 
 ### Files
 
