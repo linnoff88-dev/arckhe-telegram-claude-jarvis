@@ -1,129 +1,38 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Telegram como controle remoto</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;
-  --amb:#6C67BD;--ink:#0a0a14;--sky:#697B93;--ok:#4ade80;--warn:#aa85b1;
-  --tg:#17212b;--tgme:#2b5278;--tgbot:#182533;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
-h1{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,40px);letter-spacing:-.02em;text-align:center}
-h1 mark{background:none;color:var(--amb)}
-.sub{color:var(--mut);margin:8px 0 18px;text-align:center;max-width:62ch}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
-.tabs button{font-family:Sora,sans-serif;font-weight:600;font-size:14px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
-.tabs button:hover{transform:translateY(-1px);border-color:#3a3a46}
-.tabs button[aria-pressed=true]{background:var(--amb);color:var(--ink);border-color:var(--amb)}
-.tabs button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-
-.stage{width:min(1180px,100%);display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center}
-@media (max-width:860px){.stage{grid-template-columns:1fr}.phone{margin:0 auto}}
-
-/* --- telefone / Telegram --- */
-.phone{width:340px;height:620px;border-radius:38px;background:#0a0a0d;border:2px solid #2c2c36;padding:12px;box-shadow:0 30px 80px -30px #000,0 0 0 6px #121218}
-.screen{height:100%;border-radius:28px;background:var(--tg);overflow:hidden;display:flex;flex-direction:column}
-.tgbar{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:#1f2c3a}
-.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--amb),#f0a020);display:grid;place-items:center;font-family:Sora;font-weight:800;color:var(--ink);font-size:15px}
-.tgbar b{display:block;font-size:15px}
-.tgbar small{color:#7f98ad;font-size:12px}
-.tgbar small.typing{color:var(--sky)}
-.chat{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;
-  background:radial-gradient(circle at 30% 20%,#1c2a38 0,transparent 60%),var(--tg)}
-.msg{max-width:84%;padding:8px 11px 6px;border-radius:14px;font-size:14px;line-height:1.38;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .28s,transform .38s cubic-bezier(.2,1.4,.4,1)}
-.msg.in{opacity:1;transform:none}
-.msg.me{align-self:flex-end;background:var(--tgme);border-bottom-right-radius:4px}
-.msg.bot{align-self:flex-start;background:var(--tgbot);border-bottom-left-radius:4px}
-.msg code{font-family:"JetBrains Mono",monospace;font-size:12px;background:#0e1620;padding:1px 5px;border-radius:5px}
-.msg .t{display:block;text-align:right;font-size:10.5px;color:#7f98ad;margin-top:2px}
-.msg .btns{display:flex;gap:6px;margin-top:8px}
-.msg .btns span{flex:1;text-align:center;padding:6px;border-radius:8px;background:#243447;font-size:13px;font-weight:600;transition:background .2s,transform .15s}
-.msg .btns span.hit{background:var(--amb);color:var(--ink);transform:scale(.95)}
-.tginput{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1f2c3a}
-.tginput div{flex:1;min-height:34px;border-radius:17px;background:#17212b;padding:8px 14px;font-size:14px;color:#cfd8e3;white-space:nowrap;overflow:hidden}
-.tginput div:empty::before{content:"Mensagem";color:#5d7286}
-.tginput i{width:34px;height:34px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;color:#0a0a14;font-weight:800}
-
-/* --- diagrama --- */
-.flow{position:relative;height:560px}
-.node{position:absolute;width:210px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,transform .3s}
-.node h3{font-family:Sora;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
-.node p{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.4}
-.node .tag{font-family:"JetBrains Mono";font-size:11px;color:var(--amb);display:block;margin-top:7px;min-height:14px}
-.node.on{border-color:var(--amb);box-shadow:0 0 0 4px #6c67bd22,0 18px 40px -20px #6c67bd66;transform:translateY(-3px)}
-.node.ok{border-color:var(--ok)}
-.node.warn{border-color:var(--warn);box-shadow:0 0 0 4px #aa85b122}
-.ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:#22222c}
-#nTg{left:0;top:40px}
-#nBot{left:290px;top:40px}
-#nCl{left:290px;top:300px}
-#nVps{left:0;top:300px;width:250px}
-#nVps .term{margin-top:8px;height:96px;border-radius:8px;background:#0a0a0d;border:1px solid #22222a;padding:7px 8px;font-family:"JetBrains Mono";font-size:11px;line-height:1.45;color:#b8f5c9;overflow:hidden;white-space:pre}
-.box-vps{position:absolute;left:-14px;top:268px;width:540px;height:262px;border:1.5px dashed #3a3a46;border-radius:20px}
-.box-vps span{position:absolute;top:-11px;left:18px;background:var(--bg);padding:0 8px;font-family:Sora;font-size:12px;color:var(--mut);letter-spacing:.08em}
-svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-svg.wires path{fill:none;stroke:#2f2f3a;stroke-width:2;stroke-dasharray:5 6}
-.pkt{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--amb);box-shadow:0 0 18px 4px #6c67bd88;opacity:0;will-change:transform}
-.pkt.back{background:var(--sky);box-shadow:0 0 18px 4px #697B9388}
-.legend{position:absolute;right:0;top:40px;width:250px;font-size:13px;color:var(--mut);line-height:1.55}
-.legend b{color:var(--txt);font-family:Sora}
-.legend ol{padding-left:18px;margin-top:8px}
-.legend li{transition:color .3s}
-.legend li.on{color:var(--amb)}
-@media (max-width:1180px){.legend{display:none}}
-@media (max-width:560px){.flow{transform:scale(.62);transform-origin:0 0;height:360px;width:560px}}
-.note{color:var(--mut);font-size:12.5px;margin-top:20px;text-align:center}
-.note a{color:var(--sky)}
-</style>
-</head>
-<body>
-<h1>Telegram como <mark>controle remoto</mark> do Claude Code</h1>
-<p class="sub">Você manda a mensagem no celular. O bot confere se é você e repassa. O Claude Code, rodando no seu servidor, pensa, executa e responde no mesmo chat.</p>
-
-<div class="tabs" role="group" aria-label="Escolha a demonstraçêo">
-  <button data-c="pergunta" aria-pressed="true">1 · Responde uma pergunta</button>
-  <button data-c="executa" aria-pressed="false">2 · Executa no servidor</button>
-  <button data-c="aprova" aria-pressed="false">3 · Pede aprovaçêo antes</button>
-</div>
-
-<div class="stage">
-  <div class="phone" aria-hidden="true">
-    <div class="screen">
-      <div class="tgbar"><div class="ava">IA</div><div><b>Meu Claude</b><small id="st">bot · online</small></div></div>
-      <div class="chat" id="chat"></div>
-      <div class="tginput"><div id="typ"></div><i>➤</i></div>
-    </div>
-  </div>
-
-  <div class="flow" id="flow">
-    <svg class="wires" viewBox="0 0 800 560" preserveAspectRatio="none">
-      <path d="M210 90 L290 90"/><path d="M395 150 L395 300"/><path d="M290 360 L250 360"/>
-    </svg>
-    <div class="box-vps"><span>SEU SERVIDOR (VPS)</span></div>
-    <div class="node" id="nTg"><h3><span class="ico">✈️</span>Telegram</h3><p>Só a porta de entrada e saída.</p><span class="tag" id="gTg"></span></div>
-    <div class="node" id="nBot"><h3><span class="ico">🛡️</span>Bot / ponte</h3><p>Confere quem falou e repassa o pedido.</p><span class="tag" id="gBot"></span></div>
-    <div class="node" id="nCl"><h3><span class="ico">🧠</span>Claude Code</h3><p>Entende, decide e usa as ferramentas.</p><span class="tag" id="gCl"></span></div>
-    <div class="node" id="nVps"><h3><span class="ico">⚙️</span>Terminal e arquivos</h3><p>Onde o trabalho acontece.</p><div class="term" id="term"></div></div>
-    <div class="legend"><b>O caminho</b><ol id="steps">
-      <li>Você escreve no Telegram</li><li>O bot confere se é você</li><li>O Claude Code entende o pedido</li><li>Executa no servidor, se precisar</li><li>A resposta volta no chat</li></ol></div>
-    <div class="pkt" id="pkt"></div>
-  </div>
-</div>
-<p class="note">Demonstraçêo animada do conceito (Opçêo 1). Os textos e números sêo ilustrativos. · <a href="?motion=off">ver parado</a></p>
-
-<script>
-const $=s=>document.querySelector(s);
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Telegram como controle remoto</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--ink:#0a0a14;--sky:#697B93;--ok:#4ade80;--warn:#aa85b1;--tg:#17212b;--tgme:#2b5278;--tgbot:#182533}*{box-sizing:border-box;margin:0;padding:0}body,html{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}h1{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,40px);letter-spacing:-.02em;text-align:center}h1 mark{background:0 0;color:var(--amb)}.sub{color:var(--mut);margin:8px 0 18px;text-align:center;max-width:62ch}.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}.tabs button{font-family:Sora,sans-serif;font-weight:600;font-size:14px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:transform .15s,background .2s,border-color .2s}.tabs button:hover{transform:translateY(-1px);border-color:#3a3a46}.tabs button[aria-pressed=true]{background:var(--amb);color:var(--ink);border-color:var(--amb)}.tabs button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}.stage{width:min(1180px,100%);display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center}@media (max-width:860px){.stage{grid-template-columns:1fr}.phone{margin:0 auto}}.phone{width:340px;height:620px;border-radius:38px;background:#0a0a0d;border:2px solid #2c2c36;padding:12px;box-shadow:0 30px 80px -30px #000,0 0 0 6px #121218}.screen{height:100%;border-radius:28px;background:var(--tg);overflow:hidden;display:flex;flex-direction:column}.tgbar{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:#1f2c3a}.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--amb),#f0a020);display:grid;place-items:center;font-family:Sora;font-weight:800;color:var(--ink);font-size:15px}.tgbar b{display:block;font-size:15px}.tgbar small{color:#7f98ad;font-size:12px}.tgbar small.typing{color:var(--sky)}.chat{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;background:radial-gradient(circle at 30% 20%,#1c2a38 0,transparent 60%),var(--tg)}.msg{max-width:84%;padding:8px 11px 6px;border-radius:14px;font-size:14px;line-height:1.38;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .28s,transform .38s cubic-bezier(.2,1.4,.4,1)}.msg.in{opacity:1;transform:none}.msg.me{align-self:flex-end;background:var(--tgme);border-bottom-right-radius:4px}.msg.bot{align-self:flex-start;background:var(--tgbot);border-bottom-left-radius:4px}.msg code{font-family:"JetBrains Mono",monospace;font-size:12px;background:#0e1620;padding:1px 5px;border-radius:5px}.msg .t{display:block;text-align:right;font-size:10.5px;color:#7f98ad;margin-top:2px}.msg .btns{display:flex;gap:6px;margin-top:8px}.msg .btns span{flex:1;text-align:center;padding:6px;border-radius:8px;background:#243447;font-size:13px;font-weight:600;transition:background .2s,transform .15s}.msg .btns span.hit{background:var(--amb);color:var(--ink);transform:scale(.95)}.tginput{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1f2c3a}.tginput div{flex:1;min-height:34px;border-radius:17px;background:#17212b;padding:8px 14px;font-size:14px;color:#cfd8e3;white-space:nowrap;overflow:hidden}.tginput div:empty::before{content:"Mensagem";color:#5d7286}.tginput i{width:34px;height:34px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;color:#0a0a14;font-weight:800}.flow{position:relative;height:560px}.node{position:absolute;width:210px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,transform .3s}.node h3{font-family:Sora;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}.node p{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.4}.node .tag{font-family:"JetBrains Mono";font-size:11px;color:var(--amb);display:block;margin-top:7px;min-height:14px}.node.on{border-color:var(--amb);box-shadow:0 0 0 4px #6c67bd22,0 18px 40px -20px #6c67bd66;transform:translateY(-3px)}.node.ok{border-color:var(--ok)}.node.warn{border-color:var(--warn);box-shadow:0 0 0 4px #aa85b122}.ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:#22222c}#nTg{left:0;top:40px}#nBot{left:290px;top:40px}#nCl{left:290px;top:300px}#nVps{left:0;top:300px;width:250px}#nVps .term{margin-top:8px;height:96px;border-radius:8px;background:#0a0a0d;border:1px solid #22222a;padding:7px 8px;font-family:"JetBrains Mono";font-size:11px;line-height:1.45;color:#b8f5c9;overflow:hidden;white-space:pre}.box-vps{position:absolute;left:-14px;top:268px;width:540px;height:262px;border:1.5px dashed #3a3a46;border-radius:20px}.box-vps span{position:absolute;top:-11px;left:18px;background:var(--bg);padding:0 8px;font-family:Sora;font-size:12px;color:var(--mut);letter-spacing:.08em}svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}svg.wires path{fill:none;stroke:#2f2f3a;stroke-width:2;stroke-dasharray:5 6}.pkt{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--amb);box-shadow:0 0 18px 4px #6c67bd88;opacity:0;will-change:transform}.pkt.back{background:var(--sky);box-shadow:0 0 18px 4px #697B9388}.legend{position:absolute;right:0;top:40px;width:250px;font-size:13px;color:var(--mut);line-height:1.55}.legend b{color:var(--txt);font-family:Sora}.legend ol{padding-left:18px;margin-top:8px}.legend li{transition:color .3s}.legend li.on{color:var(--amb)}@media (max-width:1180px){.legend{display:none}}@media (max-width:560px){.flow{transform:scale(.62);transform-origin:0 0;height:360px;width:560px}}.note{color:var(--mut);font-size:12.5px;margin-top:20px;text-align:center}.note a{color:var(--sky)}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <h1>Telegram como <mark>controle remoto</mark> do Claude Code</h1> <p class="sub">Você manda a mensagem no celular. O bot confere se é você e repassa. O Claude Code, rodando no seu servidor, pensa, executa e responde no mesmo chat.</p> <div class="tabs" role="group" aria-label="Escolha a demonstração"> <button data-c="pergunta" aria-pressed="true">1 · Responde uma pergunta</button> <button data-c="executa" aria-pressed="false">2 · Executa no servidor</button> <button data-c="aprova" aria-pressed="false">3 · Pede aprovação antes</button> </div> <div class="stage"> <div class="phone" aria-hidden="true"> <div class="screen"> <div class="tgbar"><div class="ava">IA</div><div><b>Meu Claude</b><small id="st">bot · online</small></div></div> <div class="chat" id="chat"></div> <div class="tginput"><div id="typ"></div><i>➤</i></div> </div> </div> <div class="flow" id="flow"> <svg class="wires" viewBox="0 0 800 560" preserveAspectRatio="none"> <path d="M210 90 L290 90"/><path d="M395 150 L395 300"/><path d="M290 360 L250 360"/> </svg> <div class="box-vps"><span>SEU SERVIDOR (VPS)</span></div> <div class="node" id="nTg"><h3><span class="ico">✈️</span>Telegram</h3><p>Só a porta de entrada e saída.</p><span class="tag" id="gTg"></span></div> <div class="node" id="nBot"><h3><span class="ico">🛡️</span>Bot / ponte</h3><p>Confere quem falou e repassa o pedido.</p><span class="tag" id="gBot"></span></div> <div class="node" id="nCl"><h3><span class="ico">🧠</span>Claude Code</h3><p>Entende, decide e usa as ferramentas.</p><span class="tag" id="gCl"></span></div> <div class="node" id="nVps"><h3><span class="ico">⚙️</span>Terminal e arquivos</h3><p>Onde o trabalho acontece.</p><div class="term" id="term"></div></div> <div class="legend"><b>O caminho</b><ol id="steps"> <li>Você escreve no Telegram</li><li>O bot confere se é você</li><li>O Claude Code entende o pedido</li><li>Executa no servidor, se precisar</li><li>A resposta volta no chat</li></ol></div> <div class="pkt" id="pkt"></div> </div> </div> <p class="note">Demonstração animada do conceito (Opção 1). Os textos e números são ilustrativos. · <a href="?motion=off">ver parado</a></p> <script> const $=s=>document.querySelector(s);
 const chat=$("#chat"),typ=$("#typ"),term=$("#term"),pkt=$("#pkt"),st=$("#st");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches||new URLSearchParams(location.search).get("motion")==="off";
-// posiçêo do centro de cada nó dentro do .flow
+// posição do centro de cada nó dentro do .flow
 const P={tg:[105,90],bot:[395,90],cl:[395,360],vps:[125,360]};
 const ROTEIRO=new URLSearchParams(location.search).get("roteiro")==="1";
 let run=0,visible=true,currentCase="pergunta",userTouched=false;
@@ -158,14 +67,14 @@ const CASES={
  async aprova(){
   step(1);on("#nTg");await typeIn("Apaga os logs com mais de 30 dias.");bubble("me","Apaga os logs com mais de 30 dias.");
   await fly("tg","bot");step(2);on("#nBot");tag("#gBot","✓ usuário autorizado");await wait(500);
-  await fly("bot","cl");step(3);on("#nCl");tag("#gCl","açêo que apaga → pedir OK");await wait(900);on("#nCl","warn");
+  await fly("bot","cl");step(3);on("#nCl");tag("#gCl","ação que apaga → pedir OK");await wait(900);on("#nCl","warn");
   await fly("cl","bot",true);await fly("bot","tg",true,550);on("#nTg");
-  const m=bubble("bot","⚠️ Isso <b>apaga arquivos</b>: 12 logs antigos, 4,6 MB. Confirma?<div class='btns'><span id='bS'>Sim, apagar</span><span>Nêo</span></div>");
+  const m=bubble("bot","⚠️ Isso <b>apaga arquivos</b>: 12 logs antigos, 4,6 MB. Confirma?<div class='btns'><span id='bS'>Sim, apagar</span><span>Não</span></div>");
   await wait(1500);const b=m.querySelector("#bS");b.classList.add("hit");await wait(400);bubble("me","Sim, apagar");
-  await fly("tg","bot");tag("#gBot","✓ aprovaçêo recebida");await fly("bot","cl");on("#nCl");tag("#gCl","executando");
+  await fly("tg","bot");tag("#gBot","✓ aprovação recebida");await fly("bot","cl");on("#nCl");tag("#gCl","executando");
   await fly("cl","vps");step(4);on("#nVps");await termType(["$ find logs -mtime +30 -delete","12 arquivos removidos","4,6M liberados"]);
   await fly("vps","cl",true);step(5);await fly("cl","bot",true);await fly("bot","tg",true,550);on("#nTg");
-  bubble("bot","✓ Feito. Apaguei <b>12 logs</b> e liberei <b>4,6 MB</b>. Registrei a açêo no histórico.");$("#nTg").classList.add("ok");await wait(2800)}
+  bubble("bot","✓ Feito. Apaguei <b>12 logs</b> e liberei <b>4,6 MB</b>. Registrei a ação no histórico.");$("#nTg").classList.add("ok");await wait(2800)}
 };
 function finalState(c){reset();
  if(c==="pergunta"){bubble("me","O que é um webhook? Explica curto.");bubble("bot","É um <b>aviso automático</b>: quando algo acontece num sistema, ele chama um endereço seu na hora.")}
@@ -179,7 +88,45 @@ async function play(c){run++;currentCase=c;setTab(c);if(reduce){finalState(c);re
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{userTouched=true;play(b.dataset.c)}));
 new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe($("#flow"));
 window.cena=n=>{if(n.startsWith("caso:"))return play(n.slice(5));run++;reset();if(n!=="todos")on("#"+n)};
-if(!ROTEIRO)play("pergunta");else{reset()}
-</script>
-</body>
-</html>
+if(!ROTEIRO)play("pergunta");else{reset()} </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
