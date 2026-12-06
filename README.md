@@ -100,4 +100,4 @@ Ligar no Telegram de verdade:
 
 ## Licença
 
-MIT. Grátis no [https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis](https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis), direto na internet.
+MIT. Grátis no [https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/](https://linnoff88-dev.github.io/arckhe-telegram-claude-jarvis/), direto na internet.
